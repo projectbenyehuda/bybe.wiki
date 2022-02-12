@@ -44,22 +44,27 @@ First of all I want to note, I'm not 100% sure if this should be CompositeWork o
 
 Initially I wanted to create separate table CompositeExpression for this:
 
-CompositeExpression should present complex works consisting of several independent works, this could be:
-- multivolume books, e.g. Lord Of The Rings (consisting of three volumes)
-- almanachs, anthologies, collections, etc. consisting of separate works by different authors
-- periodical issues (but it will require additional work later).
+> CompositeExpression should present complex works consisting of several independent works, this could be:
+> - multivolume books, e.g. Lord Of The Rings (consisting of three volumes)
+> - almanachs, anthologies, collections, etc. consisting of separate works by different authors
+> - periodical issues (but it will require additional work later).
 
-Essentially every CompositeExpression must have following attributes:
+> As a minimum, every CompositeExpression must have following attributes:
 
-CompositeExpression
-- string Name
-- enum Type (we need to come up with possible values, from our discussion I can propose: multivolume, poetry collection, anthology)
-- has_many :composite_expression_items
+> CompositeExpression
+> - string Name
+> - enum Type (we need to come up with possible values, from our discussion I can propose: multivolume, poetry collection, anthology)
+> - has_many :composite_expression_items
 
-CompositeExpressionItem will be a separate table used to implement many-to-many relation between regular Expressions and CompositeExpression. But it also should have additional columns:
+> CompositeExpressionItem will be a separate table used to implement many-to-many relation between regular Expressions and CompositeExpression. But it also should have additional columns:
 
-CompositeExpressionItem
-- composite_expression_id
-- expression_id
-- order - order of individual expresion in this CompositeExpression
-- type - enum (primary, secondary) used to distinquish 
+> CompositeExpressionItem
+> - composite_expression_id
+> - expression_id
+> - order - order of individual expresion in this CompositeExpression
+> - type - enum (primary, secondary) used to distinquish 
+
+But later I realized there could be nested CompositeExpressions, e.g. 'Book of collected works of Author X', and inside this book there could be some collection of short stories, etc.
+
+So, *maybe* better approach will be to add 'composite' boolean flag to Expressions table instead.
+If expression is composite, it will not have a 'Text', but may have a 'Manifestation'. Instead of Text, it will have collection of 'CompoiteExpressionItems'. This way we can achive nested compsite expressions functionality.
