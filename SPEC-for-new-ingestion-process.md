@@ -18,8 +18,10 @@ SPEC for new ingestion process
     * a text is part of a volume that is not in the system (but *is* known bibliographically, as a Publication entity); the volume collection is created when the ingestion is launched; then the text is associated with it.
     * a text is not part of a volume at all (e.g. an uncollected article); it is associated with a new or existing collection called "Uncollected Works of author X" (or similar), itself under author X's root collection.
     * some of the texts are grouped internally into a sub-collection of the volume (e.g. a section in an essay collection, a cycle of sonnets); the sub-collections are created when the ingestion is launched, and the texts are associated with it. Those sub-collections themselves must belong to a volume collection.
-* Ingestion launch  
-  * when the editor has perfected the ingestible (fixed up the markdown, filled out the metadata, modeled the collections correctly), they *launch* the ingestion
+  * if a text in the ingestion requires associating with a person/org not yet in the system, it should be possible to mark it as needing creation and to proceed with the rest of the ingestion prep. (Creating new authorities is something only specific volunteers do, and there are more volunteers working on ingestion.)
+  * authorized editors can pick up an ingestion that's pending the creation of missing/unidentified authorities, create those authorities, associate the texts with the new authorities, and then launch the ingestion.
+* Ingestion launch
+  * when the editor has perfected the ingestible (fixed up the markdown, filled out the metadata, modeled the collections correctly, and any authorities marked as pending (with a plain string placeholder) are created and associated), they *launch* the ingestion
   * ONLY THEN are the works, expressions, manifestations, and collections created in the system
   * the texts are associated with the appropriate collections
   * the texts are associated with the appropriate InvolvedAuthorities as author(s) and translator(s)
