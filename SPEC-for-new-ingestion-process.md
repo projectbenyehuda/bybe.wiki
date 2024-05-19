@@ -1,13 +1,21 @@
 SPEC for new ingestion process
 ==============================
+
+## Overview
 * The overall goal:  given a DOCX file containing one or more texts (*usually* drawn from a single volume (book), *often* not the entire volume), we want to:
   * convert the text to markdown
+  * human editor identifies separations between different texts, if ingesting several texts at once (e.g. a group of poems or articles)
   * have an editor fix up the imperfect conversion to markdown
   * ingest the text(s) into the system (creating works, expressions, manifestations)
   * adding them to the appropriate collection (creating a new volume if necessary), and 
   * associating the text(s) with the appropriate InvolvedAuthorities as author(s) and translator(s).
+
+## design principles
 * progress must be saved at each step, so that the process can be resumed if interrupted. 
   * (meaning an interim entity is needed. Currently it's the historically-named HtmlFile entity, but this is a misnomer and should be renamed to something like Ingestible or IngestionSession)
+* warn user about existing combinations of title and authorship in catalog before completing ingestion
+
+## Flow
 * Ingestion prep
   * convert DOCX to MultiMarkdown (using pandoc), save in Ingestible
   * identify the different texts in the buffer, using a magic delimiter
