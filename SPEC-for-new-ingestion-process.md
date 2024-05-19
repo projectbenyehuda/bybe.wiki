@@ -17,6 +17,7 @@ SPEC for new ingestion process
 
 ## Flow
 ### Ingestion prep
+* Optionally, ingestion can begin by a click in a task on the (separate) PBY tasks system, starting the ingestion form already with the DOCX from the task loaded and parsed.
 * convert DOCX to MultiMarkdown (using pandoc), save in Ingestible
 * To avoid duplications ask editor to identify author (authority) and select the correct collection/volume to add this to (if author not in the system, trigger a parallel process. Continue with flow but authority need to be completed before ingestion)
 * or create a new collection/volume if one does not exist in the system, 
