@@ -3,8 +3,8 @@ This page describes design thoughts on implementing Authority table-of-contents 
 
 # What should be included?
 * every single text associated with this authority in _any_ role, according to (cached) query results.
-** every volume directly associated with the authority
-** every text from a volume not associated with the authority
+  * every volume directly associated with the authority
+  * every text from a volume not associated with the authority
 
 # How should it be presented?
 * a clear distinction is made between authored works (the default, unmarked option) and works where this authority is the translator, or plays another non-authorial role.
