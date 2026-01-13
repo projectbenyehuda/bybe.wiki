@@ -14,4 +14,7 @@ I propose to use following conventions while working with Git:
 ### Rationale
 >Such approach simplify commits tree and makes future merges easier.
 
-4. Single PR should address single issue. Rare exception are `feature branches` when we have a separate branch where developing large piece of functionality (e.g. lexicon branch which existed for years). In a case of feature branches  avoid making there changes not directly related to feature being developed there (e.g. I believe it was better to make TOC changes in master branch or maybe separate feature branch instead of doing it in lexicon.
+4. Single PR should address single issue. Rare exception are `feature branches` when we have a separate branch where we develop large pieces of functionality (e.g. lexicon branch which existed for years). In a case of feature branches  avoid making there changes not directly related to feature being developed there (e.g. I believe it was better to make TOC changes in master branch or maybe separate feature branch instead of doing it in lexicon.)
+
+### Rationale
+>Having several features developed in a single branch increases number of conflicts during merge and makes it impossible to merge one feature into master without another.
