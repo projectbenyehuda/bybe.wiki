@@ -10,7 +10,7 @@ I propose to use following conventions while working with Git:
 >#### Rationale
 >Quite often PR contains one-two major commits with main logic changes and several, sometimes dozens of smaller commits fixing bugs, code review fixes, test enhancements etc. Having all this smaller commits in the master branch will create an additional noise, makes rebasing more complex and will make it harder to investigate file changes history in future (e.g. if we need to find source of some bug, etc). `Squash and merge` approach will create a single commit instead.
 
-3. When you need to merge changes from one branch into another PR branch (e.g. adoptin changes from master into a feature branch) prefer `Rebase` over `Merge Commit` approach.
+3. When you need to merge changes from one branch into another PR branch (e.g. adopting changes from `master` into a feature branch) prefer `Rebase` over `Merge Commit` approach.
 
 >#### Rationale
 >Such approach simplify commits tree and makes future merges easier.
